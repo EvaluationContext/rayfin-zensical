@@ -1,0 +1,8 @@
+{
+  "name": "rayfin-zensical",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "zensical build",
+    "dev": "ZENSICAL_POLL_WATCHER=true zensical serve"
+  }
+}

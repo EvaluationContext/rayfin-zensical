@@ -1,0 +1,53 @@
+{
+  "name": "Rayfin Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true",
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.13"
+    }
+  },
+  "postCreateCommand": "npm install -g @microsoft/rayfin-cli && python3 -m pip install zensical",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "typescript.preferences.importModuleSpecifier": "relative"
+      }
+    }
+  },
+  "remoteEnv": {
+    "RAYFIN_FEATURE_FLAGS": "docker-local-dev",
+    "RAYFIN_WEBSERVICE_IMAGE_NAME": "ghcr.io/microsoft/rayfin/webservice:latest",
+    "RAYFIN_ENCRYPTION_FALLBACK_ENABLED": "true"
+  },
+  "forwardPorts": [5173, 3000, 8080, 8000],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite Dev Server",
+      "onAutoForward": "openBrowser"
+    },
+    "3000": {
+      "label": "Rayfin API"
+    },
+    "8080": {
+      "label": "Rayfin Web Service"
+    },
+    "8000": {
+      "label": "Zensical Dev Server",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

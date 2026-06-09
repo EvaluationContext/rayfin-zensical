@@ -1,0 +1,22 @@
+id: rayfin-zensical
+name: rayfin-zensical
+version: 1.0.0
+services:
+  data:
+    enabled: false
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - https://quail-dale-0431b27783-westeurope.webapp.fabricapps.net
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    root: .
+    folder: site
+    buildCommand: npm run build
+    indexDocument: index.html
+  functions:
+    enabled: false

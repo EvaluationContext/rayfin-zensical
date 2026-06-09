@@ -1,0 +1,17 @@
+# Zensical build output
+site/
+
+# Python virtualenv (if created locally)
+.venv/
+
+# Rayfin generated artifacts
+rayfin/.temp/
+rayfin/.env
+rayfin/.env.bak
+rayfin/.deployments.json
+
+# Build/tool caches
+.cache/
+
+# Node
+node_modules/
